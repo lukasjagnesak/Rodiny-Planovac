@@ -68,10 +68,6 @@ export default function VanocniPlanovac() {
       </Hero>
 
       <Sloupec>
-        <div id="planovac" className="scroll-mt-20">
-          <PlanovacFormular />
-        </div>
-
         <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
           Co v něm je
         </h2>
@@ -104,8 +100,8 @@ export default function VanocniPlanovac() {
             />
           ))}
         </div>
-        <div className="mt-6 flex justify-center">
-          <ZiskatPlanovac />
+        <div id="planovac" className="scroll-mt-20">
+          <PlanovacFormular />
         </div>
 
         <NabidkaKlidoo misto="vanocni-planovac" />
