@@ -64,6 +64,7 @@ export const PUBLIC_PATHS = [
   "/api/lead",
   "/api/t",
   "/api/checklist",
+  "/api/vanocni-planovac",
   "/api/cron",
   // Chráněné vlastním tajemstvím, ne přihlášením.
   "/api/mail/kontrola",

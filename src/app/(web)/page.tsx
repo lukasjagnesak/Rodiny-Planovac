@@ -16,9 +16,7 @@ import { Ikona } from "@/components/ui/ikona";
 import type { NazevIkony } from "@/lib/ikony";
 import { ZNACKA } from "@/lib/brand";
 import { CENIK, ZDARMA_S_PODMINKOU, ZKUSEBNI_DNI, korun } from "@/lib/tarify";
-import { LeadForm } from "@/components/web/lead-form";
-import { VANOCNI_TIPY_SOUHLAS } from "@/lib/marketing-souhlas";
-import { StahnoutPlanovac } from "@/components/web/vanocni-planovac";
+import { PlanovacFormular } from "@/components/web/vanocni-planovac";
 import {
   BENEFITY,
   BEZ_KARTY,
@@ -445,26 +443,14 @@ export default async function Domu() {
           </h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-muted">
             Vezměte si zatím vánoční plánovač: tři způsoby, jak rozdělit svátky, plán na celé
-            prázdniny a hotové zprávy pro druhého rodiče. Zdarma, bez e-mailu. Řešíte spíš
+            prázdniny a hotové zprávy pro druhého rodiče. Zdarma. Řešíte spíš
             papíry? Je tu i{" "}
             <Link href="/vzor-dohody-o-stridave-peci" className="text-brand underline underline-offset-4">
               vzor dohody o střídavé péči
             </Link>
             .
           </p>
-          <div className="mt-5">
-            <StahnoutPlanovac misto="homepage" />
-          </div>
-          <LeadForm
-            id="tipy"
-            varianta="svetly"
-            magnet="vanocni-planovac"
-            nadpis="Chcete k plánovači i tipy?"
-            popis="Pět krátkých e-mailů do 23. 12., které vás provedou od návrhu druhému rodiči až po samotnou předávku."
-            tlacitko="Pošlete mi tipy"
-            hotovo="Hotovo. Přišel vám e-mail, ve kterém odběr jedním klepnutím potvrdíte. Když nedorazí, mrkněte do složky Hromadné nebo Spam."
-            souhlasOdeslanim={VANOCNI_TIPY_SOUHLAS}
-          />
+          <PlanovacFormular />
         </Sloupec>
       </section>
 

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Hero, Poznamka, Sloupec } from "@/components/web/prvky";
-import { LeadForm } from "@/components/web/lead-form";
 import { Ikona } from "@/components/ui/ikona";
 import type { NazevIkony } from "@/lib/ikony";
-import { VANOCNI_TIPY_SOUHLAS } from "@/lib/marketing-souhlas";
 import { ZNACKA } from "@/lib/brand";
-import { NabidkaKlidoo, StahnoutPlanovac } from "@/components/web/vanocni-planovac";
+import {
+  NabidkaKlidoo,
+  PlanovacFormular,
+  ZiskatPlanovac,
+} from "@/components/web/vanocni-planovac";
 
 /**
  * Vánoční plánovač — vstupní stránka ze slova VÁNOCE pod reelsem
- * a z reklam. PDF se stahuje volně, bez e-mailu (/stahnout/…). E-mail
- * jen pro toho, kdo chce i 5 tipů — samostatný formulář, odeslání =
- * souhlas s přesně tímhle.
+ * a z reklam. PDF se vydává za e-mail (podepsaný odkaz z /api/lead),
+ * marketingový souhlas je zvlášť a dobrovolný.
  */
 const POPIS =
   "Tři způsoby, jak rozdělit Vánoce mezi dva domovy, plán na celé prázdniny a čtyři hotové zprávy pro druhého rodiče. PDF zdarma.";
@@ -61,12 +62,16 @@ export default function VanocniPlanovac() {
         perex="Plánovač, se kterým se s druhým rodičem domluvíte na svátcích do 5. prosince, ne 23. Tři modely rozdělení, plán na celé prázdniny a hotové zprávy, které nikoho nenaštvou."
       >
         <div className="mt-7 flex flex-col items-start gap-2">
-          <StahnoutPlanovac misto="hero" />
-          <p className="text-sm text-ink-subtle">PDF, 3 strany. Bez e-mailu a bez registrace.</p>
+          <ZiskatPlanovac />
+          <p className="text-sm text-ink-subtle">PDF, 3 strany. Bez registrace.</p>
         </div>
       </Hero>
 
       <Sloupec>
+        <div id="planovac" className="scroll-mt-20">
+          <PlanovacFormular />
+        </div>
+
         <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
           Co v něm je
         </h2>
@@ -100,21 +105,8 @@ export default function VanocniPlanovac() {
           ))}
         </div>
         <div className="mt-6 flex justify-center">
-          <StahnoutPlanovac misto="pod-ukazkou" />
+          <ZiskatPlanovac />
         </div>
-
-        {/* Odběr je samostatný a dobrovolný: plánovač je výš i bez něj. */}
-        <LeadForm
-          id="tipy"
-          varianta="svetly"
-          magnet="vanocni-planovac"
-          nadpis="Chcete k plánovači i tipy?"
-          popis="Pět krátkých e-mailů do 23. 12., které vás provedou od návrhu druhému rodiči až po samotnou předávku."
-          tlacitko="Pošlete mi tipy"
-          hotovo="Hotovo. Přišel vám e-mail, ve kterém odběr jedním klepnutím potvrdíte. Když nedorazí, mrkněte do složky Hromadné nebo Spam."
-          souhlasOdeslanim={VANOCNI_TIPY_SOUHLAS}
-          jmeno
-        />
 
         <NabidkaKlidoo misto="vanocni-planovac" />
 

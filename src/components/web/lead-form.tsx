@@ -68,6 +68,8 @@ export function LeadForm({
 }: LeadFormProps) {
   const [stav, setStav] = React.useState<"ceka" | "odesila" | "hotovo">("ceka");
   const [chyba, setChyba] = React.useState<string | null>(null);
+  // Podepsaný odkaz na materiál za e-mail, pokud ho server vydal.
+  const [soubor, setSoubor] = React.useState<string | null>(null);
   const tmavy = varianta === "tmavy";
 
   // Kolik lidí formulář vůbec vidí — jmenovatel pro podíl leadů.
@@ -121,9 +123,22 @@ export function LeadForm({
         }),
       });
 
+      const telo = await odpoved.json().catch(() => null);
       if (!odpoved.ok) {
-        const telo = await odpoved.json().catch(() => null);
         throw new Error(telo?.error ?? "Odeslání se nepovedlo.");
+      }
+      const vydany =
+        typeof telo?.soubor === "string" && telo.soubor.startsWith("/api/") ? telo.soubor : null;
+      if (vydany) {
+        setSoubor(vydany);
+        zmer("lead-stazeno", undefined, { magnet, placement: "po-odeslani" });
+        // Stažení se spustí samo; tlačítko níž je pro jistotu.
+        const a = document.createElement("a");
+        a.href = vydany;
+        a.download = "";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       }
 
       zmer("lead-odeslano", undefined, { magnet });
@@ -190,7 +205,20 @@ export function LeadForm({
           >
             {hotovo}
           </p>
-          {odkaz ? (
+          {soubor ? (
+            <a
+              href={soubor}
+              download=""
+              className={cn(
+                "inline-flex h-11 items-center rounded-xl px-5 font-medium",
+                tmavy
+                  ? "bg-vyzva-btn text-[var(--vyzva-btn-ink)] hover:brightness-110"
+                  : "bg-brand text-brand-ink hover:bg-brand-hover",
+              )}
+            >
+              {odkaz?.popisek ?? "Stáhnout"}
+            </a>
+          ) : odkaz ? (
             <Link
               href={odkaz.href}
               {...(odkaz.stahnout ? { download: "", prefetch: false } : {})}

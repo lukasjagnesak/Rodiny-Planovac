@@ -20,6 +20,17 @@ const nextConfig: NextConfig = {
     // mezitím změnil ten druhý — a i to jen po dobu jednoho půlminutí.
     staleTimes: { dynamic: 30, static: 180 },
   },
+  async redirects() {
+    return [
+      // Plánovač je za e-mailem. Stará přímá adresa (rozeslaná v DM
+      // z Instagramu) vede na stránku s formulářem.
+      {
+        source: "/stahnout/klidoo-vanocni-planovac.pdf",
+        destination: "/vanocni-planovac#planovac",
+        permanent: false,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       // Fotky účtenek a avatary ze Supabase Storage.

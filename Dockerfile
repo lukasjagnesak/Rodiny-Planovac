@@ -58,6 +58,8 @@ RUN addgroup --system --gid 1001 nodejs \
  && adduser --system --uid 1001 nextjs
 
 COPY --from=builder /app/public ./public
+# Materiály za e-mail (vánoční plánovač) — mimo public, vydává je API.
+COPY --from=builder /app/soubory ./soubory
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 

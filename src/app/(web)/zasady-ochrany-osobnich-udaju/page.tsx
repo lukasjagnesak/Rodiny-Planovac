@@ -58,9 +58,9 @@ export default function Zasady() {
               "Do smazání rodiny nebo účtu",
             ],
             [
-              "E-mail z formuláře na webu",
-              "Zaslání materiálu a informací o službě — souhlas",
-              "Do odvolání souhlasu, nejdéle 3 roky",
+              "E-mail a křestní jméno z formuláře na webu (např. za stažení plánovače)",
+              "Vydání materiálu, o který jste požádali, a evidence, komu jsme ho vydali — plnění vaší žádosti. Obchodní sdělení na tento e-mail posíláme jen se souhlasem (řádek níže).",
+              "Nejdéle 3 roky, na požádání dříve",
             ],
             [
               "E-mail a křestní jméno pro tipy a nabídky Klidoo (jen pokud jste zaškrtli souhlas)",

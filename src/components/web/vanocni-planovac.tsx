@@ -4,25 +4,44 @@ import * as React from "react";
 import { VyzvaRegistrace } from "@/components/web/vyzva-registrace";
 import { useZakladajiciVolno } from "@/components/web/zakladajici";
 import { ZAKLADAJICI } from "@/lib/tarify";
-import { zmer } from "@/lib/mereni";
 import { cn } from "@/lib/format";
+import { LeadForm } from "@/components/web/lead-form";
+import { MARKETING_SOUHLAS } from "@/lib/marketing-souhlas";
 
-/** Stálá adresa PDF — odkazuje na ni i zpráva z Instagramu. */
-export const PLANOVAC_PDF = "/stahnout/klidoo-vanocni-planovac.pdf";
+/**
+ * Formulář, za kterým je plánovač: e-mail povinný, marketingový souhlas
+ * dobrovolný a nezaškrtnutý. Plánovač dostane každý, kdo vyplní e-mail —
+ * podmínit ho souhlasem s marketingem GDPR nedovoluje (souhlas musí být
+ * svobodný). Posílat obchodní sdělení smíme jen těm, kdo políčko zaškrtli.
+ */
+export function PlanovacFormular({ id }: { id?: string }) {
+  return (
+    <LeadForm
+      id={id}
+      varianta="svetly"
+      magnet="vanocni-planovac"
+      nadpis="Získejte plánovač zdarma"
+      popis={`Napište e-mail a PDF se vám hned stáhne. Zaškrtnete-li souhlas níž, pošleme vám do 23. 12. i pět krátkých tipů, jak Vánoce ve dvou domovech zvládnout.`}
+      tlacitko="Získat plánovač zdarma"
+      hotovo="Hotovo, plánovač se stahuje. Kdyby se stahování nespustilo, klepněte na tlačítko."
+      odkaz={{ href: "/vanocni-planovac", popisek: "Stáhnout plánovač (PDF)" }}
+      souhlas={MARKETING_SOUHLAS}
+      jmeno
+    />
+  );
+}
 
-/** Tlačítko na stažení plánovače. Stažení se měří (lead-stazeno). */
-export function StahnoutPlanovac({ misto, className }: { misto: string; className?: string }) {
+/** Skok na formulář s plánovačem na téže stránce. */
+export function ZiskatPlanovac({ className }: { className?: string }) {
   return (
     <a
-      href={PLANOVAC_PDF}
-      download="Klidoo-vanocni-planovac.pdf"
-      onClick={() => zmer("lead-stazeno", undefined, { magnet: "vanocni-planovac", placement: misto })}
+      href="#planovac"
       className={cn(
         "inline-flex h-12 items-center justify-center rounded-xl bg-brand px-6 font-semibold text-brand-ink transition-colors hover:bg-brand-hover",
         className,
       )}
     >
-      Stáhnout plánovač (PDF)
+      Získat plánovač zdarma
     </a>
   );
 }

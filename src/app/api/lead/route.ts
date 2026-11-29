@@ -1,6 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { HODINA, klicVolajiciho, Limit } from "@/lib/limit";
 import { ulozLead } from "@/lib/leady";
+import { podepsanyOdkaz } from "@/lib/stahovani";
+
+/** Materiály, které se vydávají až po odeslání e-mailu: magnet → adresa. */
+const ZA_EMAIL: Record<string, string> = {
+  "vanocni-planovac": "/api/vanocni-planovac",
+};
 
 /**
  * Sběr kontaktů z veřejného webu.
@@ -60,5 +66,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Uložení se nepovedlo." }, { status: 500 });
   }
 
-  return NextResponse.json({ ok: true });
+  const cesta = ZA_EMAIL[magnet];
+  return NextResponse.json(
+    cesta ? { ok: true, soubor: podepsanyOdkaz(cesta, magnet) } : { ok: true },
+  );
 }
