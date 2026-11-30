@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Eye, Users, Wallet, Sparkles, Radar } from "lucide-react";
+import { Eye, Users, Wallet, Sparkles, Radar, UserPlus, UserMinus } from "lucide-react";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { Segmented } from "@/components/ui/misc";
 import { ButtonLink } from "@/components/ui/button";
@@ -38,6 +38,8 @@ export function ProvozScreen({
   zarizeni,
   zaklad,
   kontakty,
+  ucty,
+  odchody,
 }: {
   obdobi: number;
   dny: Den[];
@@ -53,7 +55,20 @@ export function ProvozScreen({
   kanaly: Radek[];
   stranky: Radek[];
   zarizeni: Radek[];
-  zaklad: { rodin: number; platicich: number; vezkusebnim: number; leadu: number };
+  zaklad: {
+    rodin: number;
+    platicich: number;
+    vezkusebnim: number;
+    leadu: number;
+    uctu: number;
+    bezRodiny: number;
+    smazanychUctu: number;
+    smazanychRodin: number;
+  };
+  /** Poslední registrace — i ty, které rodinu ještě nezaložily. */
+  ucty: Ucet[];
+  /** Smazané účty a rodiny, nejnovější první. */
+  odchody: { druh: string; created_at: string }[];
   /** Posledních pár kontaktů z webu — sem vede oznámení o novém. */
   kontakty: { email: string; magnet: string; kdo: string | null; kdy: string }[];
 }) {
@@ -89,7 +104,7 @@ export function ProvozScreen({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatTile
           label={`Návštěvy / ${obdobi} dní`}
           value={<span className="tnum">{formatNumber(navstevnici)}</span>}
@@ -116,6 +131,20 @@ export function ProvozScreen({
           hint="celkem"
           icon={<Sparkles className="h-3.5 w-3.5" />}
           accent="var(--warning)"
+        />
+        <StatTile
+          label="Účty celkem"
+          value={<span className="tnum">{formatNumber(zaklad.uctu)}</span>}
+          hint={`${zaklad.bezRodiny} zatím bez rodiny`}
+          icon={<UserPlus className="h-3.5 w-3.5" />}
+          accent="var(--parent-b)"
+        />
+        <StatTile
+          label="Odešli"
+          value={<span className="tnum">{formatNumber(zaklad.smazanychUctu)}</span>}
+          hint={`smazané účty · ${zaklad.smazanychRodin} smazaných rodin · počítá se od 30. 11.`}
+          icon={<UserMinus className="h-3.5 w-3.5" />}
+          accent="var(--danger)"
         />
       </div>
 
@@ -277,6 +306,8 @@ export function ProvozScreen({
       />
 
       <PoslednichDvacetCtyri hodiny={hodiny} />
+
+      <PosledniRegistrace ucty={ucty} odchody={odchody} />
 
       <PosledniKontakty kontakty={kontakty} />
     </div>
@@ -459,5 +490,100 @@ function SeznamKroku({ kroky }: { kroky: KrokTrychtyre[] }) {
         </div>
       ))}
     </div>
+  );
+}
+
+interface Ucet {
+  email: string;
+  kdy: string;
+  pres: string;
+  rodina: boolean;
+  naposledy: string | null;
+}
+
+const NAZEV_PRIHLASENI: Record<string, string> = {
+  email: "e-mail",
+  google: "Google",
+  apple: "Apple",
+  facebook: "Facebook",
+};
+
+/**
+ * Poslední registrace a odchody.
+ *
+ * Počet rodin je až poslední krok: kdo se zaregistruje a průvodce
+ * nedokončí, v něm není vidět. Tady je vidět každý účet a jestli už
+ * rodinu má — u těch bez rodiny má smysl se ozvat.
+ */
+function PosledniRegistrace({
+  ucty,
+  odchody,
+}: {
+  ucty: Ucet[];
+  odchody: { druh: string; created_at: string }[];
+}) {
+  const datum = (d: string) =>
+    new Date(d).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+
+  return (
+    <Card>
+      <CardHeader
+        title="Poslední registrace"
+        description="Každý nový účet, i když ještě nezaložil rodinu"
+      />
+      {ucty.length === 0 ? (
+        <CardBody>
+          <p className="text-sm text-ink-subtle">Zatím nikdo.</p>
+        </CardBody>
+      ) : (
+        <ul className="divide-y divide-line border-t border-line">
+          {ucty.map((u) => (
+            <li key={`${u.email}-${u.kdy}`} className="flex items-start gap-3 px-4 py-3 sm:px-5">
+              <div className="min-w-0 flex-1">
+                <a
+                  href={`mailto:${u.email}`}
+                  className="block truncate font-medium text-ink hover:text-brand"
+                >
+                  {u.email}
+                </a>
+                <p className="mt-0.5 truncate text-sm text-ink-muted">
+                  přes {NAZEV_PRIHLASENI[u.pres] ?? u.pres}
+                  {u.naposledy ? ` · naposledy ${datum(u.naposledy)}` : " · zatím bez přihlášení"}
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col items-end gap-1">
+                <span
+                  className={
+                    u.rodina
+                      ? "rounded-full bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand"
+                      : "rounded-full bg-canvas px-2 py-0.5 text-xs font-medium text-ink-muted"
+                  }
+                >
+                  {u.rodina ? "má rodinu" : "bez rodiny"}
+                </span>
+                <span className="text-xs text-ink-subtle">{datum(u.kdy)}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <CardBody className="border-t border-line">
+        <p className="text-sm font-medium text-ink">Odchody</p>
+        {odchody.length === 0 ? (
+          <p className="mt-1 text-sm text-ink-subtle">
+            Od 30. 11. nikdo účet ani rodinu nesmazal. Starší odchody se nezaznamenávaly.
+          </p>
+        ) : (
+          <ul className="mt-2 space-y-1 text-sm text-ink-muted">
+            {odchody.map((o) => (
+              <li key={`${o.druh}-${o.created_at}`} className="flex justify-between gap-3">
+                <span>{o.druh === "ucet-smazan" ? "Smazaný účet" : "Smazaná rodina"}</span>
+                <span className="text-ink-subtle">{datum(o.created_at)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardBody>
+    </Card>
   );
 }

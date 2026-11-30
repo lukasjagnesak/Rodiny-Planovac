@@ -2,6 +2,7 @@ import "server-only";
 
 import { createAdminClient } from "./supabase/admin";
 import { stripe, stripeJeNastaveny } from "./stripe";
+import { zaznamenej } from "./provoz";
 
 /**
  * Mazání rodiny a účtu.
@@ -91,6 +92,11 @@ export async function smazRodinu(familyId: string): Promise<VysledekMazani> {
   const { error } = await admin.from("families").delete().eq("id", familyId);
   if (error) throw new Error(error.message);
 
+  // Odchod musí být vidět v přehledu Provoz — po smazání už po rodině
+  // nezbude jiná stopa. Druh záměrně není v DRUHY: z prohlížeče ho
+  // poslat nejde, zapisuje ho jen server.
+  await zaznamenej("rodina-smazana");
+
   return { rodin: 1, souboru, predplatnychZruseno: zruseno ? 1 : 0 };
 }
 
@@ -147,6 +153,8 @@ export async function smazUcet(userId: string): Promise<VysledekMazani> {
   // Členství, profil i osobní propojení visí na uživateli kaskádou.
   const { error } = await admin.auth.admin.deleteUser(userId);
   if (error) throw new Error(error.message);
+
+  await zaznamenej("ucet-smazan");
 
   return souhrn;
 }
