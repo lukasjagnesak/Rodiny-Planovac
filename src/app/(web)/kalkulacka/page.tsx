@@ -8,6 +8,7 @@ import {
 } from "@/components/web/prvky";
 import { Kalkulacka } from "@/components/kalkulacka/kalkulacka";
 import { LeadForm } from "@/components/web/lead-form";
+import { MARKETING_SOUHLAS } from "@/lib/marketing-souhlas";
 import { ZNACKA } from "@/lib/brand";
 
 const TITULEK = "Kalkulačka střídavé péče — kolik nocí u koho";
@@ -129,6 +130,7 @@ export default function KalkulackaPage() {
           popis="Číslování týdnů, doporučené rozsahy péče i soudní praxe se čas od času mění. Dáme vědět, když se změní něco, co ovlivní váš rozpis."
           tlacitko="Dát vědět"
           hotovo="Díky. Ozveme se, až se něco změní."
+          souhlasOdeslanim={MARKETING_SOUHLAS}
         />
 
         <DalsiCteni

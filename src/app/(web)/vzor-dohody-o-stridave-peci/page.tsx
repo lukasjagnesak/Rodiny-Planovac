@@ -10,6 +10,7 @@ import {
   Tabulka,
 } from "@/components/web/prvky";
 import { LeadForm } from "@/components/web/lead-form";
+import { MARKETING_SOUHLAS } from "@/lib/marketing-souhlas";
 import { ZNACKA } from "@/lib/brand";
 
 const TITULEK = "Vzor dohody o střídavé péči (2026)";
@@ -114,6 +115,7 @@ export default function VzorDohody() {
           tlacitko="Chci vzor"
           hotovo="Díky. Vzor je připravený — otevřete si ho, zkopírujte do Wordu a doplňte údaje."
           odkaz={{ href: "/vzor-dohody-o-stridave-peci/text", popisek: "Otevřít vzor dohody" }}
+          souhlas={MARKETING_SOUHLAS}
         />
 
         <article className="proza">

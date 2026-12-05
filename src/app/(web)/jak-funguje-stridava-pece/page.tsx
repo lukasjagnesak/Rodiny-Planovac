@@ -10,6 +10,7 @@ import {
   Tabulka,
 } from "@/components/web/prvky";
 import { LeadForm } from "@/components/web/lead-form";
+import { MARKETING_SOUHLAS } from "@/lib/marketing-souhlas";
 import { ZNACKA } from "@/lib/brand";
 
 const TITULEK = "Jak funguje střídavá péče: podmínky, rytmus a výživné";
@@ -144,8 +145,9 @@ export default function JakFungujeStridavaPece() {
           nadpis="Checklist prvních 30 dní"
           popis="Devatenáct věcí, které je potřeba zařídit v prvním měsíci střídavé péče — od zdvojení věcí přes školu až po daňové zvýhodnění. Jedna strana k vytištění na lednici."
           tlacitko="Chci checklist"
-          hotovo="Díky. Checklist je připravený k otevření i vytištění — a dáme vědět, až přibude něco dalšího."
+          hotovo="Díky. Checklist je připravený k otevření i vytištění."
           odkaz={{ href: "/checklist-prvnich-30-dni", popisek: "Otevřít checklist" }}
+          souhlas={MARKETING_SOUHLAS}
         />
 
         <article className="proza">
